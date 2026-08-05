@@ -1,0 +1,9 @@
+const header=document.querySelector('.site-header');const menuButton=document.querySelector('.menu-toggle');const nav=document.querySelector('#main-nav');menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')==='true';menuButton.setAttribute('aria-expanded',String(!open));nav.classList.toggle('is-open',!open)});nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{menuButton.setAttribute('aria-expanded','false');nav.classList.remove('is-open')}));
+
+const accordionItems=[...document.querySelectorAll('.accordion-item')];accordionItems.forEach(item=>item.querySelector('button').addEventListener('click',()=>{accordionItems.forEach(other=>{const active=other===item;other.classList.toggle('is-active',active);other.querySelector('button').setAttribute('aria-expanded',String(active))})}));
+
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+const form=document.querySelector('.concierge-form');const message=form.querySelector('.form-message');form.addEventListener('submit',event=>{event.preventDefault();const data=new FormData(form);const name=String(data.get('name')||'').trim();const phone=String(data.get('phone')||'').replace(/\D/g,'');if(!name){message.textContent='성함을 입력해 주세요.';form.elements.name.focus();return}if(phone.length<9){message.textContent='올바른 연락처를 입력해 주세요.';form.elements.phone.focus();return}message.textContent=`${name}님, 프라이빗 여정 신청이 접수되었습니다.`;form.reset()});
+
+let lastY=0;window.addEventListener('scroll',()=>{const y=window.scrollY;header.style.transform=y>lastY&&y>200?'translateY(-100%)':'translateY(0)';lastY=y},{passive:true});header.style.transition='transform .35s ease';

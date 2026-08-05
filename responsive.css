@@ -1,0 +1,33 @@
+.hero-copy.reveal,
+.hero-logo.reveal {
+  transform: translateX(-50%) translateY(24px);
+}
+
+.hero-copy.reveal.is-visible,
+.hero-logo.reveal.is-visible {
+  transform: translateX(-50%);
+}
+
+@media (min-width: 1101px) and (max-width: 1400px) {
+  .experience,
+  .models {
+    height: auto;
+  }
+
+  .experience-stage {
+    grid-template-columns: minmax(0, 1fr) minmax(500px, 648px);
+    height: auto;
+  }
+
+  .experience-swatch {
+    min-width: 0;
+  }
+
+  .models {
+    padding-bottom: 96px;
+  }
+
+  .detail-grid {
+    gap: 18px;
+  }
+}
